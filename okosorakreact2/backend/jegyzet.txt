@@ -1,0 +1,70 @@
+Adatbázis neve: 13de_weboldal
+utf8mb4-hungarian_ci
+
+CREATE TABLE users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    full_name VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    is_active BOOLEAN DEFAULT TRUE
+);
+
+-- Feltételezzük, hogy a "users" tábla már létezik
+
+INSERT INTO users (username, email, password_hash, full_name, is_active)
+VALUES 
+-- Jelszó: Password123
+('jdoe', 'jdoe@example.com', '$2y$10$7QkZ8u1NdZGdxHvKoY8NJei1SPLHBRGheUoIcGHjljt0xwH1bM3Zq', 'John Doe', TRUE),
+
+-- Jelszó: Welcome2024
+('asmith', 'asmith@example.com', '$2y$10$5WfKRpbLb3Wy9uPkY08xTO13ukUjZrgUOyCyZaRPOmKhZccKfhdN2', 'Alice Smith', TRUE),
+
+-- Jelszó: TestUser!
+('bking', 'bking@example.com', '$2y$10$Fx6TXM/GuF3JdDfEMzMYkOjkKTR1EmJhkafS6mtnSmDnhduKqwlHu', 'Bob King', TRUE),
+
+-- Jelszó: Qwerty123
+('cmiller', 'cmiller@example.com', '$2y$10$nBjS4/JU3oT4t61vLDZ5TeYKUoFKJ6MNqZ1QJGpY8EPtF1qIFKrJ2', 'Cathy Miller', TRUE),
+
+-- Jelszó: Admin@2025
+('admin', 'admin@example.com', '$2y$10$km6dsh3uGCDaU7XJZT4jiOWDNPFCEinCkFROalcn6rXZ2F5Yy9Pyq', 'System Administrator', TRUE);
+
+npm init -y
+
+npm install mysql2 express cors
+
+dotenv
+
+/ root: GET "működik a szerver"
+/users GET: teljes felhasználólista
+/users/filter: csak bizonyos adatokat küldünk vissza
+
+FELADAT:
+
+Új végpont létrehozása:
+
+/products GET termékek listája
+
+tábla létrehozása script:
+
+CREATE TABLE products (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    price DECIMAL(10, 2) NOT NULL,
+    stock INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    is_active BOOLEAN DEFAULT TRUE
+);
+
+minta adatok beszúrása:
+
+INSERT INTO products (name, description, price, stock, is_active) VALUES
+('Apple iPhone 14', 'Legújabb iPhone modell 128GB tárhellyel', 399999.99, 10, TRUE),
+('Samsung Galaxy S23', 'Prémium androidos okostelefon', 349999.00, 15, TRUE),
+('Sony WH-1000XM5', 'Zajszűrős fejhallgató', 89999.50, 25, TRUE),
+('Dell XPS 13', 'Ultrabook 13.3 hüvelykes kijelzővel', 499999.00, 5, TRUE),
+('Logitech MX Master 3', 'Vezeték nélküli egér, ergonomikus', 29999.99, 50, TRUE);
